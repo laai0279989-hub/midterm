@@ -3,7 +3,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: #fdf6e3 url("images/leaves.svg") center / cover no-repeat fixed;
+  background: #fdf6e3 url("leaves.svg") center / cover no-repeat fixed;
   font-family: "Gochi Hand", cursive;
   color: #1a1a1a;
   overflow-x: hidden;
