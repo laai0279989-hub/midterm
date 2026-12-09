@@ -1,0 +1,263 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #fdf6e3 url("images/leaves.svg") center / cover no-repeat fixed;
+  font-family: "Gochi Hand", cursive;
+  color: #1a1a1a;
+  overflow-x: hidden;
+}
+
+.page {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 30px 20px 60px;
+  min-height: 100vh;
+}
+
+/* Title */
+.title {
+  font-size: 64px;
+  font-weight: normal;
+  line-height: 1;
+  margin: 10px 0 30px;
+  transform: rotate(-3deg);
+}
+.title span {
+  display: block;
+  margin: 0 0 0 150px;
+  transform: rotate(4deg);
+}
+
+/* Bell */
+.bell {
+  position: absolute;
+  left: 18px;
+  top: 230px;
+  width: 64px;
+  height: 64px;
+  border: 3px solid #1a1a1a;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 32px;
+  cursor: pointer;
+  z-index: 5;
+}
+.bell.ring { animation: ring 0.6s ease-in-out 3; }
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #d24745;
+  color: #fff;
+  font-size: 16px;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  line-height: 24px;
+  font-family: sans-serif;
+}
+
+/* Inbox */
+.inbox {
+  position: absolute;
+  left: 18px;
+  top: 305px;
+  width: 260px;
+  max-height: 320px;
+  overflow-y: auto;
+  background: #fff;
+  border: 3px solid #1a1a1a;
+  border-radius: 18px;
+  padding: 12px 16px;
+  z-index: 10;
+  box-shadow: 4px 6px 0 rgba(0,0,0,0.15);
+}
+.inbox h2 { margin: 0 0 8px; font-size: 26px; font-weight: normal; }
+.inbox ul { list-style: none; margin: 0; padding: 0; }
+.inbox li {
+  border-bottom: 2px dashed #ccc;
+  padding: 6px 0;
+  font-size: 18px;
+}
+.inbox li b { color: #4f9472; }
+.inbox .empty { color: #999; }
+.small-btn {
+  font: inherit;
+  font-size: 18px;
+  margin-top: 8px;
+  padding: 2px 14px;
+  background: #fff;
+  border: 2px solid #1a1a1a;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Crow and speech bubble */
+.stage {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-left: 80px;
+}
+.crow {
+  width: 190px;
+  margin-top: 40px;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s;
+  animation: bob 2.5s ease-in-out infinite;
+}
+.crow.fly { animation: fly 1.4s ease-in-out forwards; }
+
+.speech {
+  position: relative;
+  flex: 1;
+  background: #fff;
+  border: 3px solid #1a1a1a;
+  border-radius: 22px;
+  padding: 14px 16px 6px;
+}
+.speech::before { /* bubble tail */
+  content: "";
+  position: absolute;
+  left: 18px;
+  bottom: -28px;
+  border: 14px solid transparent;
+  border-top: 16px solid #1a1a1a;
+  border-right-color: #1a1a1a;
+}
+.speech::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  bottom: -18px;
+  border: 10px solid transparent;
+  border-top: 12px solid #fff;
+  border-right-color: #fff;
+}
+.speech textarea {
+  width: 100%;
+  height: 96px;
+  border: none;
+  resize: none;
+  outline: none;
+  font: inherit;
+  font-size: 22px;
+  line-height: 32px;
+  /* ruled letter lines */
+  background: repeating-linear-gradient(transparent 0 31px, #bbb 31px 33px);
+}
+.count { margin: 0; text-align: right; font-size: 14px; color: #888; }
+
+/* Branch (drawn with CSS) */
+.branch {
+  position: relative;
+  height: 70px;
+  margin: -24px -60px 0;
+  background: #5c4636;
+  border-radius: 40px 60px 50px 30px;
+  transform: rotate(-4deg);
+  z-index: 1;
+}
+.branch::before, .branch::after {
+  content: "";
+  position: absolute;
+  height: 8px;
+  border-radius: 4px;
+  background: #a89d78;
+}
+.branch::before { left: 15%; top: 32px; width: 90px; }
+.branch::after { right: 20%; top: 18px; width: 120px; }
+
+/* SEND area */
+.send-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 60px;
+}
+.send-btn {
+  font: inherit;
+  font-size: 44px;
+  padding: 4px 22px;
+  background: #fff;
+  border: 4px solid #1a1a1a;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s;
+}
+.send-btn:hover { transform: rotate(-4deg) scale(1.06); background: #fff4c2; }
+.send-btn:active { transform: scale(0.95); }
+
+.friends { display: flex; flex-direction: column; gap: 10px; }
+.friend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 20px;
+  padding: 6px 18px 6px 10px;
+  background: #fff;
+  border: 3px solid #1a1a1a;
+  border-radius: 50px 50px 50px 8px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(-30px) scale(0.3);
+  pointer-events: none;
+  transition: opacity 0.35s, transform 0.35s cubic-bezier(.3,1.6,.5,1);
+}
+.friend img { width: 54px; height: 54px; }
+.friends.show .friend { opacity: 1; transform: none; pointer-events: auto; }
+.friends.show .friend:nth-child(2) { transition-delay: 0.1s; }
+.friends.show .friend:nth-child(3) { transition-delay: 0.2s; }
+.friend:hover { background: #e6f2ea; }
+
+.status { text-align: center; font-size: 22px; min-height: 30px; margin: 20px 0 0; }
+
+.author {
+  text-align: center;
+  font-size: 22px;
+  margin-top: 30px;
+}
+.author span {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Heiti TC", sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  vertical-align: baseline;
+}
+
+.hidden { display: none; }
+.shake { animation: shake 0.4s; }
+
+/* Animations */
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes fly {
+  0%   { transform: translate(0, 0) rotate(0); }
+  40%  { transform: translate(250px, -120px) rotate(15deg); opacity: 1; }
+  50%  { opacity: 0; }
+  60%  { transform: translate(-250px, -120px) rotate(-15deg); opacity: 0; }
+  100% { transform: translate(0, 0) rotate(0); opacity: 1; }
+}
+@keyframes ring {
+  0%,100% { transform: rotate(0); } 25% { transform: rotate(18deg); } 75% { transform: rotate(-18deg); }
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .title { font-size: 46px; }
+  .title span { margin-left: 90px; }
+  .stage { padding-left: 0; flex-direction: column; align-items: center; }
+  .crow { width: 150px; margin-top: 0; order: 2; }
+  .speech { width: 100%; }
+  .bell { top: 160px; width: 54px; height: 54px; font-size: 26px; }
+  .inbox { top: 225px; }
+  .send-area { flex-direction: column; gap: 16px; }
+}

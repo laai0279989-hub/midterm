@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crow Mail Carrier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+
+    <h1 class="title">Crow mail <span>carrier</span></h1>
+
+    <!-- Bell inbox on the left -->
+    <button id="bell" class="bell" title="Inbox">
+      <span class="bell-icon">🔔</span>
+      <span id="badge" class="badge hidden">0</span>
+    </button>
+
+    <!-- Inbox panel -->
+    <section id="inbox" class="inbox hidden">
+      <h2>Inbox</h2>
+      <ul id="inboxList"><li class="empty">No letters yet...</li></ul>
+      <button id="closeInbox" class="small-btn">Close</button>
+    </section>
+
+    <!-- Crow + speech bubble -->
+    <section class="stage">
+      <img id="crow" class="crow" src="images/crow.svg" alt="Crow mail carrier">
+
+      <div class="speech">
+        <textarea id="letter" maxlength="80" placeholder="Type..."></textarea>
+        <p class="count"><span id="count">0</span>/80</p>
+      </div>
+    </section>
+
+    <!-- Branch -->
+    <div class="branch"></div>
+
+    <!-- SEND button and three birds -->
+    <section class="send-area">
+      <button id="sendBtn" class="send-btn">SEND!</button>
+
+      <div id="friends" class="friends">
+        <button class="friend" data-name="Ruby" data-reply="Got it! Thanks for the letter ❤">
+          <img src="images/bird-red.svg" alt="Red bird"><span>Ruby</span>
+        </button>
+        <button class="friend" data-name="Sunny" data-reply="Tweet tweet! I miss you too~">
+          <img src="images/bird-yellow.svg" alt="Yellow bird"><span>Sunny</span>
+        </button>
+        <button class="friend" data-name="Snowy" data-reply="Wow, a letter delivered by a crow!">
+          <img src="images/bird-white.svg" alt="White cockatoo"><span>Snowy</span>
+        </button>
+      </div>
+    </section>
+
+    <p id="status" class="status"></p>
+
+    <!-- Author -->
+    <footer class="author">made by <span id="authorName">賴芷妤</span></footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
