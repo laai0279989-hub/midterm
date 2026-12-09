@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice">
+  <rect width="600" height="900" fill="#fdf6e3"/>
+  <g fill="#4f9472" opacity="0.75">
+    
+    <rect x="30" y="-10" width="90" height="70" rx="12" transform="rotate(-12 75 25)"/>
+    <rect x="-20" y="40" width="80" height="60" rx="10" opacity="0.6"/>
+    <rect x="120" y="10" width="70" height="55" rx="10" opacity="0.5" transform="rotate(8 155 37)"/>
+    
+    <rect x="390" y="-10" width="120" height="80" rx="14" transform="rotate(15 450 30)"/>
+    <rect x="500" y="50" width="110" height="90" rx="14" opacity="0.85"/>
+    <rect x="530" y="140" width="80" height="80" rx="12" opacity="0.6" transform="rotate(-10 570 180)"/>
+    
+    <rect x="-20" y="150" width="90" height="110" rx="14" opacity="0.55"/>
+    <rect x="-10" y="270" width="70" height="80" rx="12" opacity="0.7" transform="rotate(12 25 310)"/>
+    
+    <rect x="530" y="420" width="90" height="100" rx="14" opacity="0.35"/>
+    
+    <rect x="-20" y="720" width="120" height="110" rx="16" opacity="0.8"/>
+    <rect x="60" y="780" width="110" height="130" rx="16" opacity="0.5" transform="rotate(-8 115 845)"/>
+    
+    <rect x="530" y="800" width="90" height="110" rx="14" opacity="0.4"/>
+  </g>
+  <g stroke="#5b5340" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.6">
+    <path d="M90 190 Q40 250 15 330"/>
+    <path d="M490 30 Q560 90 600 170"/>
+    <path d="M110 730 Q70 820 20 900"/>
+  </g>
+</svg>
